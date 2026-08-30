@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    <div class="bg-rose-500/10 border border-rose-500/30 p-4 rounded-xl flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-triangle-exclamation text-rose-400 text-2xl"></i>
+            <div>
+                <h2 class="text-sm font-bold text-rose-300">Unprotected Admin Panel</h2>
+                <p class="text-xs text-slate-400">Vulnerability: Broken Access Control / IDOR (Accessible without admin authentication)</p>
+            </div>
+        </div>
+        <span class="bg-rose-500/20 text-rose-400 text-xs px-3 py-1 rounded-full font-mono border border-rose-500/30">IDOR & Missing Auth</span>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h3 class="font-bold text-white text-base">User Directory & Admin Controls</h3>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-300">
+                <thead class="bg-slate-950 text-slate-400 uppercase font-mono border-b border-slate-800">
+                    <tr>
+                        <th class="p-3">ID</th>
+                        <th class="p-3">Username</th>
+                        <th class="p-3">Email</th>
+                        <th class="p-3">Role</th>
+                        <th class="p-3 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-850">
+                    {% for u in users %}
+                    <tr class="hover:bg-slate-950/50">
+                        <td class="p-3 font-mono text-indigo-400">#{{ u.id }}</td>
+                        <td class="p-3 font-semibold text-white">{{ u.username }}</td>
+                        <td class="p-3 text-slate-400">{{ u.email }}</td>
+                        <td class="p-3">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase {{ 'bg-purple-500/20 text-purple-400' if u.role == 'admin' else 'bg-slate-800 text-slate-400' }}">
+                                {{ u.role }}
+                            </span>
+                        </td>
+                        <td class="p-3 text-right space-x-2">
+                            <a href="/user/{{ u.id }}" target="_blank" class="bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/40 px-2 py-1 rounded border border-indigo-500/30 font-mono text-[11px]">IDOR API</a>
+                            <a href="/admin/users/delete/{{ u.id }}" class="bg-rose-600/20 text-rose-400 hover:bg-rose-600/40 px-2 py-1 rounded border border-rose-500/30 font-mono text-[11px]">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

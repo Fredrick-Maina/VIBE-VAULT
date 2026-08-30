@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="space-y-8">
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-r from-indigo-900/60 via-purple-900/40 to-slate-900 border border-indigo-500/30 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+        <div class="max-w-3xl space-y-4 relative z-10">
+            <span class="inline-block bg-indigo-500/20 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full border border-indigo-500/30">Vibe Coded Target Web App</span>
+            <h1 class="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">VibeVault Lab Platform</h1>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                Welcome to VibeVault, a feature-rich web application built to simulate real-world web application vulnerabilities spanning OWASP Top 10. Perfect for hacking, penetration testing, patching, and documentation.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-4">
+                <a href="/login" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center space-x-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Access Portal</span>
+                </a>
+                <a href="/notes" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold px-5 py-2.5 rounded-xl border border-slate-700 transition flex items-center space-x-2">
+                    <i class="fa-solid fa-note-sticky"></i>
+                    <span>Explore Notes</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vulnerabilities Overview Grid -->
+    <div>
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center space-x-2">
+            <i class="fa-solid fa-shield-halved text-indigo-400"></i>
+            <span>Vulnerability Attack Surface Matrix</span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Card 1: SQL Injection -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 hover:border-slate-700 transition space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="bg-rose-500/20 text-rose-400 p-3 rounded-lg"><i class="fa-solid fa-database text-xl"></i></div>
+                    <span class="text-xs bg-rose-500/10 text-rose-400 px-2 py-1 rounded font-mono">A03: Injection</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">SQL Injection (SQLi)</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Unsanitized SQL queries in `/login` and `/notes?search=`. Allows authentication bypass and UNION-based data extraction.
+                </p>
+                <div class="pt-2">
+                    <a href="/login" class="text-indigo-400 hover:text-indigo-300 text-xs font-semibold flex items-center space-x-1">
+                        <span>Test Endpoint</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 2: Command Injection -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 hover:border-slate-700 transition space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="bg-amber-500/20 text-amber-400 p-3 rounded-lg"><i class="fa-solid fa-terminal text-xl"></i></div>
+                    <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-1 rounded font-mono">A03: Injection</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">OS Command Injection</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Network diagnostic utility executes raw shell commands via `subprocess`. Allows arbitrary OS command execution.
+                </p>
+                <div class="pt-2">
+                    <a href="/diagnostics" class="text-amber-400 hover:text-amber-300 text-xs font-semibold flex items-center space-x-1">
+                        <span>Test Endpoint</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 3: SSTI -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 hover:border-slate-700 transition space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="bg-purple-500/20 text-purple-400 p-3 rounded-lg"><i class="fa-solid fa-code text-xl"></i></div>
+                    <span class="text-xs bg-purple-500/10 text-purple-400 px-2 py-1 rounded font-mono">A03: Injection</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">Server-Side Template Injection</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    User profile badge customizer renders Jinja2 strings directly with `render_template_string()`.
+                </p>
+                <div class="pt-2">
+                    <a href="/profile" class="text-purple-400 hover:text-purple-300 text-xs font-semibold flex items-center space-x-1">
+                        <span>Test Endpoint</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 4: Insecure Deserialization -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 hover:border-slate-700 transition space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="bg-emerald-500/20 text-emerald-400 p-3 rounded-lg"><i class="fa-solid fa-box-open text-xl"></i></div>
+                    <span class="text-xs bg-emerald-500/10 text-emerald-400 px-2 py-1 rounded font-mono">A08: Deserialization</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">Insecure Deserialization</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Profile backup configuration import uses raw Python `pickle.loads()`, enabling Remote Code Execution (RCE).
+                </p>
+                <div class="pt-2">
+                    <a href="/profile" class="text-emerald-400 hover:text-emerald-300 text-xs font-semibold flex items-center space-x-1">
+                        <span>Test Endpoint</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 5: Path Traversal -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 hover:border-slate-700 transition space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="bg-cyan-500/20 text-cyan-400 p-3 rounded-lg"><i class="fa-solid fa-folder-tree text-xl"></i></div>
+                    <span class="text-xs bg-cyan-500/10 text-cyan-400 px-2 py-1 rounded font-mono">A01: Access Control</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">Path Traversal</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    `/download?file=...` does not sanitize requested file paths, permitting traversal outside the target directory.
+                </p>
+                <div class="pt-2">
+                    <a href="/files" class="text-cyan-400 hover:text-cyan-300 text-xs font-semibold flex items-center space-x-1">
+                        <span>Test Endpoint</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card 6: Broken Access Control & Hardcoded Secrets -->
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 hover:border-slate-700 transition space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="bg-pink-500/20 text-pink-400 p-3 rounded-lg"><i class="fa-solid fa-key text-xl"></i></div>
+                    <span class="text-xs bg-pink-500/10 text-pink-400 px-2 py-1 rounded font-mono">A01 / A07</span>
+                </div>
+                <h3 class="text-lg font-bold text-white">IDOR & Hardcoded Secrets</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    IDOR at `/user/<id>`, unauthenticated admin controls at `/admin/users`, and API secrets hardcoded in source.
+                </p>
+                <div class="pt-2">
+                    <a href="/admin/users" class="text-pink-400 hover:text-pink-300 text-xs font-semibold flex items-center space-x-1">
+                        <span>Test Endpoint</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-white flex items-center space-x-2">
+                <i class="fa-solid fa-note-sticky text-indigo-400"></i>
+                <span>Notes & Search Lab</span>
+            </h1>
+            <p class="text-xs text-slate-400">Vulnerabilities: SQL Injection (`?search=`) & Stored XSS</p>
+        </div>
+
+        <!-- SQLi Search Form -->
+        <form action="/notes" method="GET" class="flex space-x-2">
+            <input type="text" name="search" value="{{ search }}" placeholder="Search notes (SQLi here)..." class="bg-slate-900 border border-slate-800 rounded-lg px-4 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 w-64">
+            <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-4 py-2 rounded-lg font-semibold transition">Search</button>
+        </form>
+    </div>
+
+    <!-- Create Note Form -->
+    {% if current_user %}
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
+        <h3 class="font-bold text-white text-sm">Create New Note</h3>
+        <form action="/notes/create" method="POST" class="space-y-3">
+            <input type="text" name="title" placeholder="Note Title" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+            <textarea name="content" placeholder="Note Content (Rendered raw: try XSS like <script>alert(1)</script>)..." required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 h-20"></textarea>
+            <div class="flex items-center justify-between">
+                <label class="flex items-center space-x-2 text-xs text-slate-400">
+                    <input type="checkbox" name="is_private" class="rounded bg-slate-950 border-slate-800">
+                    <span>Mark Private Note</span>
+                </label>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs px-4 py-2 rounded-lg font-semibold">Post Note</button>
+            </div>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- Notes List -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for note in notes %}
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-2">
+            <div class="flex items-center justify-between">
+                <h4 class="font-bold text-indigo-300 text-sm">{{ note.title }}</h4>
+                <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400">By: {{ note.username or 'Unknown' }}</span>
+            </div>
+            <div class="text-xs text-slate-300 leading-relaxed bg-slate-950/50 p-3 rounded border border-slate-850 font-mono">
+                {{ note.content | safe }}
+            </div>
+            {% if note.is_private %}
+            <span class="inline-block text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded">Private Note</span>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="col-span-2 bg-slate-900 border border-slate-800 p-8 rounded-xl text-center text-slate-500 text-xs">
+            No notes found. Try searching or posting a new note.
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-2">
+        <p class="text-indigo-400 font-semibold"><i class="fa-solid fa-lightbulb mr-1"></i> Hacking Hints:</p>
+        <ul class="list-disc list-inside text-slate-400 space-y-1 font-mono text-[11px]">
+            <li><strong>SQL Injection:</strong> Try search payload: <code class="text-amber-400">' UNION SELECT 1, 'Hacked', password, 0, username FROM users--</code></li>
+            <li><strong>Stored XSS:</strong> Submit content: <code class="text-amber-400">&lt;img src=x onerror=alert(document.cookie)&gt;</code></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

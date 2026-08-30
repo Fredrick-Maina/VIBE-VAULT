@@ -1,0 +1,3 @@
+Welcome to VibeVault File Storage!
+This file can be safely downloaded by users.
+Try exploring other paths in storage/ if you can!

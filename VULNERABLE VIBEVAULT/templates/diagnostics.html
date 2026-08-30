@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+    <div>
+        <h1 class="text-2xl font-bold text-white flex items-center space-x-2">
+            <i class="fa-solid fa-terminal text-amber-400"></i>
+            <span>Network Diagnostics Utility</span>
+        </h1>
+        <p class="text-xs text-slate-400">Vulnerability: OS Command Injection via system shell execution</p>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <form action="/diagnostics" method="POST" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Target Host IP / Domain</label>
+                    <input type="text" name="host" placeholder="127.0.0.1" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-xs text-white focus:outline-none focus:border-amber-500 font-mono">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1">Diagnostic Type</label>
+                    <select name="type" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500">
+                        <option value="ping">Ping (ICMP)</option>
+                        <option value="nslookup">DNS Lookup</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold px-5 py-2.5 rounded-lg text-xs transition shadow-lg shadow-amber-600/20 flex items-center space-x-2">
+                <i class="fa-solid fa-play"></i>
+                <span>Execute Diagnostic</span>
+            </button>
+        </form>
+
+        {% if output %}
+        <div class="space-y-2 pt-4 border-t border-slate-800">
+            <h4 class="text-xs font-bold text-slate-300">Execution Output Log:</h4>
+            <pre class="bg-slate-950 border border-slate-850 p-4 rounded-xl text-emerald-400 font-mono text-xs overflow-x-auto whitespace-pre-wrap leading-relaxed">{{ output }}</pre>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-2">
+        <p class="text-amber-400 font-semibold"><i class="fa-solid fa-lightbulb mr-1"></i> Command Injection Hints:</p>
+        <ul class="list-disc list-inside text-slate-400 space-y-1 font-mono text-[11px]">
+            <li>Try command chaining: <code class="text-amber-400">127.0.0.1; cat /etc/passwd</code></li>
+            <li>Try list directory: <code class="text-amber-400">127.0.0.1 && ls -la</code></li>
+            <li>Try reading secrets: <code class="text-amber-400">127.0.0.1 | cat storage/secret_system_backup.txt</code></li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

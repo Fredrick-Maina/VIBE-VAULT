@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-12">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl space-y-6">
+        <div class="text-center space-y-2">
+            <h2 class="text-2xl font-bold text-white">VibeVault Login</h2>
+            <p class="text-xs text-slate-400">Sign in to your account or bypass auth via SQL Injection</p>
+        </div>
+
+        {% if error %}
+        <div class="bg-rose-500/10 border border-rose-500/30 text-rose-400 p-3 rounded-lg text-xs font-mono">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <form action="/login" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Username</label>
+                <input type="text" name="username" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" placeholder="admin or alice" required>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+                <input type="password" name="password" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-indigo-500" placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-indigo-600/30">
+                Sign In
+            </button>
+        </form>
+
+        <div class="border-t border-slate-800 pt-4 space-y-2">
+            <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Hacking Lab Hint (SQLi):</p>
+            <div class="bg-slate-950 p-3 rounded-lg border border-slate-850 text-xs font-mono text-indigo-300">
+                Username: <span class="text-amber-400">' OR 1=1 --</span><br>
+                Password: <span class="text-slate-500">(anything)</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

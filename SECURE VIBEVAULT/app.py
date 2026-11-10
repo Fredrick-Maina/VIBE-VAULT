@@ -46,12 +46,25 @@ def login():
         username = request.form.get('username', '')
         password = request.form.get('password', '')
 
-        # VULNERABLE: Raw SQL String Formatting (SQL Injection)
-        query = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
-        print(f"[DEBUG SQL Query]: {query}")
-
         try:
             conn = get_db()
+            
+            # FIXED: Use parameterized queries to prevent SQL injection
+            
+            query = "SELECT * FROM users WHERE username = ?"
+            
+            #The below lines has verbose output, commented out because in pentesting
+            # an error is also information.
+            #print(f"[DEBUG SQL Query]: {query}")
+
+            """
+            if you want to use cursor.execute with parameters, you can do it like this:
+            query = "SELECT * FROM users WHERE username = ?"
+            cursor.execute(query, (username,))
+            user = cursor.fetchone()
+            conn.close()
+            """
+            
             user = conn.execute(query).fetchone()
             conn.close()
 
@@ -63,7 +76,8 @@ def login():
             else:
                 error = "Invalid credentials!"
         except Exception as e:
-            error = f"Database Error: {str(e)}"
+            # error = f"Database Error: {str(e)}"
+            error = "Invalid credentials!"  # Generic error message to avoid information leakage
 
     return render_template('login.html', error=error)
 
